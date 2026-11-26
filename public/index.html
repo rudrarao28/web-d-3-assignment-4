@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Secure Connect &amp; Communication Platform</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="badge">Lab 4</span>
+      <h1>Secure Connect &amp; Communication Platform</h1>
+    </div>
+    <div id="sessionBar" class="session-bar">
+      <span id="sessionStatus">Not authenticated</span>
+      <button id="logoutBtn" class="btn btn-secondary hidden" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- Auth Panel -->
+    <section class="card">
+      <h2>1. Authentication (bcrypt + JWT)</h2>
+      <div class="tabs">
+        <button class="tab active" data-tab="login" type="button">Login</button>
+        <button class="tab" data-tab="signup" type="button">Signup</button>
+      </div>
+
+      <form id="loginForm" class="form">
+        <label>Email
+          <input id="loginEmail" type="email" placeholder="victor@example.com" required />
+        </label>
+        <label>Password
+          <input id="loginPassword" type="password" placeholder="••••••" required />
+        </label>
+        <button class="btn btn-primary" type="submit">Log In</button>
+      </form>
+
+      <form id="signupForm" class="form hidden">
+        <label>Username
+          <input id="signupUsername" type="text" placeholder="victor" required />
+        </label>
+        <label>Email
+          <input id="signupEmail" type="email" placeholder="victor@example.com" required />
+        </label>
+        <label>Password (min 6 chars)
+          <input id="signupPassword" type="password" placeholder="123456" minlength="6" required />
+        </label>
+        <label>Role (RBAC)
+          <select id="signupRole">
+            <option value="user" selected>user</option>
+            <option value="admin">admin</option>
+          </select>
+        </label>
+        <button class="btn btn-primary" type="submit">Create Account</button>
+      </form>
+
+      <div id="authFeedback" class="feedback"></div>
+
+      <div class="rbac-actions">
+        <h3>Protected &amp; RBAC Checks</h3>
+        <div class="btn-row">
+          <button id="testProtectedBtn" class="btn btn-secondary" type="button">GET /api/protected</button>
+          <button id="testAdminBtn" class="btn btn-secondary" type="button">GET /api/admin/dashboard</button>
+        </div>
+        <pre id="rbacOutput" class="code-box">Run a protected route check to inspect the response.</pre>
+      </div>
+    </section>
+
+    <!-- Notes Panel -->
+    <section class="card">
+      <div class="card-header">
+        <h2>2. Secure Notes API (CRUD)</h2>
+        <button id="refreshNotesBtn" class="btn btn-secondary" type="button">Refresh</button>
+      </div>
+
+      <form id="noteForm" class="form">
+        <input id="editNoteId" type="hidden" />
+        <label>Title
+          <input id="noteTitle" type="text" placeholder="My First Note" required />
+        </label>
+        <label>Content
+          <textarea id="noteContent" rows="3" placeholder="This is my first note of web dev -III" required></textarea>
+        </label>
+        <div class="btn-row">
+          <button id="saveNoteBtn" class="btn btn-primary" type="submit">Add Note</button>
+          <button id="cancelEditBtn" class="btn btn-secondary hidden" type="button">Cancel Edit</button>
+        </div>
+      </form>
+
+      <div id="notesList" class="notes-list">
+        <p class="muted">Log in to create and view your personal notes.</p>
+      </div>
+    </section>
+
+    <!-- Real-Time Chat Panel -->
+    <section class="card">
+      <div class="card-header">
+        <h2>3. Real-Time Chat (Socket.IO)</h2>
+        <span id="socketBadge" class="pill pill-off">Disconnected</span>
+      </div>
+
+      <div class="room-bar">
+        <input id="roomInput" type="text" value="general" placeholder="Room name" />
+        <button id="joinRoomBtn" class="btn btn-secondary" type="button">Join Room</button>
+      </div>
+
+      <div id="chatMessages" class="chat-box">
+        <p class="muted">Authenticate to connect to real-time chat.</p>
+      </div>
+
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" placeholder="Type a message..." autocomplete="off" />
+        <button class="btn btn-primary" type="submit">Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

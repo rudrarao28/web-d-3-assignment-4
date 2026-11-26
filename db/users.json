@@ -1,0 +1,20 @@
+[
+  {
+    "_id": "479c3d3d40bfc443823ffb57",
+    "username": "victor",
+    "email": "victor@example.com",
+    "passwordHash": "$2b$10$DV3eQoTvhi197HsHm9tUper3RXsADuduEMHA.R9/60Ib9nX9KlU.S",
+    "role": "user",
+    "createdAt": "2026-11-26T13:48:41.589Z",
+    "updatedAt": "2026-11-26T13:48:41.589Z"
+  },
+  {
+    "_id": "e8640b66f68cde2075644c24",
+    "username": "Amit",
+    "email": "amit@example.com",
+    "passwordHash": "$2b$10$Oxe.8zGAK0o69lttT2CRW.ULbkiAPSjf/GoO/F6IsYMP4Zg0XMeJ.",
+    "role": "user",
+    "createdAt": "2026-11-26T14:09:46.344Z",
+    "updatedAt": "2026-11-26T14:09:46.344Z"
+  }
+]

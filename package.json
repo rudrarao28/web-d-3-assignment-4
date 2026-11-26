@@ -1,0 +1,27 @@
+{
+  "name": "secure-connect-platform",
+  "version": "1.0.0",
+  "description": "Lab 4: Secure Connect and Communication Platform built with Node.js, Express, JWT, bcrypt, dotenv, and Socket.IO",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/verify.js"
+  },
+  "keywords": [
+    "nodejs",
+    "express",
+    "jwt",
+    "bcrypt",
+    "socket.io",
+    "rbac",
+    "eventemitter"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "jsonwebtoken": "^9.0.2",
+    "socket.io": "^4.8.1"
+  }
+}
