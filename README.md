@@ -1,3 +1,8 @@
+name:Rudra Pratap Singh
+roll no:2501730451
+
+
+
 # Lab 4: Secure Connect and Communication Platform
 
 A secure Node.js + Express backend with JWT authentication, bcrypt password hashing, Role-Based Access Control (RBAC), a protected Notes CRUD API, Node.js `EventEmitter` domain events, `dotenv` configuration, and real-time room chat powered by `Socket.IO`.
